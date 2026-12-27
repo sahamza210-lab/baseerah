@@ -69,26 +69,10 @@
   </main>
 
   <script>
-    function welcome() {
-      const message =
-‎        "مرحبًا بك في بصيرة، كيف أستطيع مساعدتك اليوم؟";
-
-      document.getElementById("message").textContent = message;
-
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-
-        const speech = new SpeechSynthesisUtterance(message);
-
-        speech.lang = "ar-SA";
-        speech.rate = 0.9;
-
-        window.speechSynthesis.speak(speech);
-      } else {
-        alert("المتصفح لا يدعم القراءة الصوتية.");
-      }
-    }
-  </script/>
+ function welcome() {
+  alert("زر بصيرة يعمل بنجاح!");
+}   
+  </script>
 
 </body>
 </html>
