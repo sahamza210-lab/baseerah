@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بصيرة - مساعدك الذكي</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f0ff;
+      text-align: center;
+      padding: 30px 15px;
+      color: #292044;
+    }
+
+    .container {
+      background: white;
+      max-width: 450px;
+      margin: 30px auto;
+      padding: 30px 20px;
+      border-radius: 22px;
+    }
+
+    h1 {
+      color: #6546a5;
+      font-size: 36px;
+    }
+
+    p {
+      font-size: 19px;
+      line-height: 1.8;
+    }
+
+    button {
+      background: #6546a5;
+      color: white;
+      border: none;
+      padding: 16px 25px;
+      margin: 10px;
+      border-radius: 12px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    button:focus {
+      outline: 3px solid #f2b84b;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+    <h1>👓 بصيرة</h1>
+
+    <p>
+‎      مساعدك الذكي للصوت والقراءة والتعلم.
+    </p>
+
+    <p id="message">
+‎      مرحبًا بك في بصيرة!
+    </p>
+
+    <button onclick="welcome()">
+‎      🔊 استمع إلى الترحيب
+    </button>
+
+  </main>
+
+  <script>
+    function welcome() {
+      const message =
+‎        "مرحبًا بك في بصيرة، كيف أستطيع مساعدتك اليوم؟";
+
+      document.getElementById("message").textContent = message;
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+
+        const speech = new SpeechSynthesisUtterance(message);
+
+        speech.lang = "ar-SA";
+        speech.rate = 0.9;
+
+        window.speechSynthesis.speak(speech);
+      } else {
+        alert("المتصفح لا يدعم القراءة الصوتية.");
+      }
+    }
+  </script>
+
+</body>
+</html>
