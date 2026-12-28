@@ -71,10 +71,10 @@
 function welcome() {
   const message = "مرحباً بك في بصيرة، كيف أستطيع مساعدتك اليوم؟";
 
-  if (!("speechSynthesis" in window)) {
-    alert("المتصفح لا يدعم تشغيل الصوت.");
-    return;
-  }
+  if (!window.speechSynthesis) {
+  alert("خاصية الصوت غير متاحة في هذا المتصفح");
+  return;
+}
 
   window.speechSynthesis.cancel();
 
