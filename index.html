@@ -86,6 +86,33 @@ function welcome() {
 
   window.speechSynthesis.speak(speech);
 }
+function startListening() {
+  const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+
+  recognition.lang = "ar-SA";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  recognition.onresult = function(event) {
+    const command = event.results[0][0].transcript.trim();
+
+    if (command.includes("اقرئي")) {
+      alert("سمعت أمرك: اقرئي لي");
+    } else if (command.includes("اشرح")) {
+      alert("سمعت أمرك: اشرحي لي");
+    } else if (command.includes("صوري")) {
+      alert("سمعت أمرك: صوري المحتوى");
+    } else {
+      alert("لم أفهم الأمر، حاولي مرة أخرى");
+    }
+  };
+
+  recognition.onerror = function() {
+    alert("تعذر سماع الأمر، حاولي مرة أخرى");
+  };
+
+  recognition.start();
+}  
 </script>
   
 </body>
