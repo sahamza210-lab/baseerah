@@ -105,7 +105,7 @@ async function askBaseerah(message) {
     }
 
     output.textContent = "إجابتك من بصيرة:\n" + answer;
-    speak(answer);
+  setTimeout(() => { window.speechSynthesis.cancel(); const speech = new SpeechSynthesisUtterance(answer); speech.lang = "ar-SA"; speech.rate = 0.85; speech.volume = 1; window.speechSynthesis.speak(speech); }, 300);  
 
   } catch (error) {
     output.textContent =
